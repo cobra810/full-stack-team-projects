@@ -19,5 +19,6 @@ new_sqlite_classes = ["Store"]
 
 [vars]
 GROUP_USER = "Full Stack"
-# SHA-256 of the group password (the password itself is never stored here).
-GROUP_PASS_SHA256 = "***REMOVED***"
+# The password hash is a secret — never commit it. Set it with:
+#   wrangler secret put GROUP_PASS_SHA256
+# (or as a Pages environment variable named GROUP_PASS_SHA256).

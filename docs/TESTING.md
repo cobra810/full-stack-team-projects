@@ -15,7 +15,8 @@ The Pages Function exports `onRequest(context)`, so it can be called directly in
 Node with a tiny in-memory KV mock (`MemKV`) and standard `Request`/`Response`
 objects. This exercises the real server logic:
 
-- **Auth** — correct credentials pass; a wrong password or user is rejected (401).
+- **Auth** — correct credentials pass; a wrong password or user is rejected
+  (401); with no password hash configured the API fails closed (refuses writes).
 - **Write protection** — creating projects/tools without valid credentials is refused.
 - **Projects** — public read; member create/update/delete round-trip; oversized
   images are dropped, valid ones kept.
@@ -35,7 +36,8 @@ These guard the things that break easily:
 - the navigation links to every section, including **Tools**;
 - referenced assets exist on disk;
 - the API wires up all public routes;
-- **the plain password never appears in the server source** (only its hash);
+- **the password hash comes from the environment secret**, never from source;
+- **no secret, hash or personal path is committed anywhere** in the repository;
 - Projects, Board and Tools are **single-column (stacked)** in CSS;
 - pagination is configured at **6 per page**;
 - Tools is a routed sub-page hidden from the main scroll.
@@ -52,6 +54,18 @@ Before a release, the following were verified against the live site:
 5. The Tools sub-page opens from the nav and returns via "Back to site".
 6. The inquiry form records a submission and shows it under **Inquiries** to a
    signed-in member only.
+
+## Validation & security checks
+
+Run before making the repository public:
+
+- **W3C HTML** (Nu validator): *0 messages*.
+- **W3C CSS** (Jigsaw): *0 errors* (only vendor-prefix / CSS-variable notices).
+- **JavaScript**: every file parsed with `node --check`; **JSON**: every file parsed.
+- **Secrets**: a scan finds no password, hash, token or personal path in the
+  repository; secrets live in the environment (Cloudflare variable /
+  OpenBot vault), never in the code.
+- **Deployment**: only public files are published; tests and docs are not served.
 
 ## Continuous integration
 

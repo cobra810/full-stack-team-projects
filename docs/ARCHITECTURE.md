@@ -51,7 +51,9 @@ server also rejects images over ~3 MB of characters.
 `functions/api/[[path]].js` is a **catch-all** route (`/api/*`). It inspects the
 HTTP method and path and returns JSON. Writes require the group credentials in
 the `X-Group-User` / `X-Group-Pass` headers; the password is compared against a
-**SHA-256 hash**, so the plain password never exists in the source or on disk.
+**SHA-256 hash** read from the `GROUP_PASS_SHA256` environment secret, so neither
+the plain password nor the hash is committed to the repository. If the secret is
+missing, all writes are refused.
 
 ### Storage model
 

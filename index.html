@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Full Stack — Team Projects</title>
-<meta name="description" content="Showcase of projects built by our team: authors, GitHub repositories and live demos." />
-<link rel="icon" href="assets/favicon.png" type="image/png" />
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/style.css" />
+<meta name="description" content="Showcase of projects built by our team: authors, GitHub repositories and live demos.">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#/">
-      <img class="brand-mark" src="assets/icon.png" alt="Full Stack logo" />
+      <img class="brand-mark" src="assets/icon.png" alt="Full Stack logo">
       <span class="brand-name">Full Stack</span>
     </a>
     <nav class="nav">
@@ -45,8 +45,9 @@
     </section>
 
     <section id="projects" class="projects">
+      <h2 class="sr-only">Projects</h2>
       <div class="toolbar">
-        <input id="search" class="input" type="search" placeholder="Search by project, author or tech…" />
+        <input id="search" class="input" type="search" placeholder="Search by project, author or tech…">
         <div id="tags" class="tags"></div>
       </div>
       <div id="count" class="count"></div>
@@ -95,7 +96,7 @@
         </div>
       </div>
       <div class="toolbar">
-        <input id="toolSearch" class="input" type="search" placeholder="Search tools by name or category…" />
+        <input id="toolSearch" class="input" type="search" placeholder="Search tools by name or category…">
         <div id="toolTags" class="tags"></div>
       </div>
       <div id="toolCount" class="count"></div>
@@ -120,9 +121,9 @@
         </div>
         <form id="contactForm" class="card contact-card">
           <h3>Start a project</h3>
-          <label class="field"><span>Your name *</span><input id="c_name" class="input" required /></label>
-          <label class="field"><span>Email *</span><input id="c_email" class="input" type="email" required /></label>
-          <label class="field"><span>Company / institution</span><input id="c_org" class="input" /></label>
+          <label class="field"><span>Your name *</span><input id="c_name" class="input" required></label>
+          <label class="field"><span>Email *</span><input id="c_email" class="input" type="email" required></label>
+          <label class="field"><span>Company / institution</span><input id="c_org" class="input"></label>
           <label class="field"><span>About your project *</span><textarea id="c_message" class="input" rows="4" required placeholder="What do you want to build? Goals, timeline, budget range…"></textarea></label>
           <p id="contactMsg" class="note hidden"></p>
           <div class="dialog-actions"><button type="submit" class="btn btn-primary">Send request</button></div>
@@ -157,11 +158,11 @@
       <p class="muted">Use the group credentials to unlock editing.</p>
       <label class="field">
         <span>Name</span>
-        <input id="loginUser" name="user" class="input" autocomplete="username" required />
+        <input id="loginUser" name="user" class="input" autocomplete="username" required>
       </label>
       <label class="field">
         <span>Password</span>
-        <input id="loginPass" name="pass" class="input" type="password" autocomplete="current-password" required />
+        <input id="loginPass" name="pass" class="input" type="password" autocomplete="current-password" required>
       </label>
       <p id="loginError" class="error hidden"></p>
       <div class="dialog-actions">
@@ -178,27 +179,27 @@
       <div class="grid-form">
         <label class="field">
           <span>Author name *</span>
-          <input id="f_author" class="input" required />
+          <input id="f_author" class="input" required>
         </label>
         <label class="field">
           <span>Project name *</span>
-          <input id="f_name" class="input" required />
+          <input id="f_name" class="input" required>
         </label>
         <label class="field">
           <span>GitHub repository</span>
-          <input id="f_repo" class="input" type="url" placeholder="https://github.com/…" />
+          <input id="f_repo" class="input" type="url" placeholder="https://github.com/…">
         </label>
         <label class="field">
           <span>Live website</span>
-          <input id="f_site" class="input" type="url" placeholder="https://…" />
+          <input id="f_site" class="input" type="url" placeholder="https://…">
         </label>
         <label class="field">
           <span>Technologies (comma separated)</span>
-          <input id="f_tags" class="input" placeholder="JavaScript, Python, AI" />
+          <input id="f_tags" class="input" placeholder="JavaScript, Python, AI">
         </label>
         <label class="field">
           <span>Date</span>
-          <input id="f_date" class="input" type="date" />
+          <input id="f_date" class="input" type="date">
         </label>
         <label class="field field-full">
           <span>Description</span>
@@ -206,7 +207,7 @@
         </label>
         <label class="field field-full">
           <span>Preview image (optional)</span>
-          <input id="f_image" class="input" type="file" accept="image/*" />
+          <input id="f_image" class="input" type="file" accept="image/*">
         </label>
       </div>
       <p id="editError" class="error hidden"></p>
@@ -234,7 +235,7 @@
           <button class="btn btn-ghost btn-sm" data-edit>Edit</button>
         </div>
       </div>
-      <img class="card-image" alt="Project preview" />
+      <img class="card-image" alt="Project preview">
     </article>
   </template>
 
@@ -248,11 +249,11 @@
       </label>
       <label class="field">
         <span>Link (optional)</span>
-        <input id="p_link" class="input" type="url" placeholder="https://…" />
+        <input id="p_link" class="input" type="url" placeholder="https://…">
       </label>
       <label class="field">
         <span>Photo (optional)</span>
-        <input id="p_image" class="input" type="file" accept="image/*" />
+        <input id="p_image" class="input" type="file" accept="image/*">
       </label>
       <p id="postError" class="error hidden"></p>
       <div class="dialog-actions">
@@ -269,7 +270,7 @@
         <span class="post-date"></span>
       </div>
       <p class="post-text"></p>
-      <a class="post-image-link" target="_blank" rel="noopener noreferrer"><img class="post-image" alt="Post photo" /></a>
+      <a class="post-image-link" target="_blank" rel="noopener noreferrer"><img class="post-image" alt="Post photo"></a>
       <a class="post-link" target="_blank" rel="noopener noreferrer"></a>
       <div class="post-admin"><button class="btn btn-ghost btn-sm" data-del type="button">Delete</button></div>
     </article>
@@ -293,15 +294,15 @@
       <h2 id="toolTitle">Add tool</h2>
       <label class="field">
         <span>Tool name *</span>
-        <input id="t_name" class="input" required />
+        <input id="t_name" class="input" required>
       </label>
       <label class="field">
         <span>Website / link *</span>
-        <input id="t_url" class="input" type="url" placeholder="https://…" required />
+        <input id="t_url" class="input" type="url" placeholder="https://…" required>
       </label>
       <label class="field">
         <span>Category (comma separated)</span>
-        <input id="t_tags" class="input" placeholder="Dev, AI, Design" />
+        <input id="t_tags" class="input" placeholder="Dev, AI, Design">
       </label>
       <label class="field">
         <span>Description</span>
@@ -309,7 +310,7 @@
       </label>
       <label class="field">
         <span>Added by</span>
-        <input id="t_author" class="input" />
+        <input id="t_author" class="input">
       </label>
       <p id="toolError" class="error hidden"></p>
       <div class="dialog-actions">

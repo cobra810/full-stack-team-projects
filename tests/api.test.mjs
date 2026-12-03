@@ -10,8 +10,17 @@ import assert from "node:assert/strict";
 import { onRequest } from "../functions/api/[[path]].js";
 
 const USER = "Full Stack";
-const PASS = "***REMOVED***";
+// A throw-away password used only by these tests. The real group password hash
+// is a secret stored in the environment (GROUP_PASS_SHA256), so no real
+// credential is ever committed to the repository.
+const PASS = "test-only-password";
 const AUTH = { user: USER, pass: PASS };
+
+async function sha256hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const TEST_HASH = await sha256hex(PASS);
 
 /** Minimal in-memory replacement for Cloudflare KV. */
 class MemKV {
@@ -25,7 +34,7 @@ class MemKV {
   }
 }
 
-const makeEnv = () => ({ PROJECTS_KV: new MemKV() });
+const makeEnv = () => ({ PROJECTS_KV: new MemKV(), GROUP_USER: USER, GROUP_PASS_SHA256: TEST_HASH });
 
 /** Build a Request/context the way Pages would call onRequest. */
 function call(env, method, path, { body, user, pass } = {}) {
@@ -61,6 +70,12 @@ test("writes are refused without valid credentials", async () => {
     (await call(env, "POST", "/api/tools", { body: { name: "X", url: "https://x" }, user: USER, pass: "bad" })).status,
     401,
   );
+});
+
+test("fail closed: no password hash in the environment means no writes", async () => {
+  const env = { PROJECTS_KV: new MemKV(), GROUP_USER: USER };
+  assert.equal((await call(env, "POST", "/api/projects", { body: { name: "X" }, ...AUTH })).status, 401);
+  assert.equal((await call(env, "GET", "/api/contact", AUTH)).status, 401);
 });
 
 /* ------------------------- projects ------------------------- */

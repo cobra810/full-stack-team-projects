@@ -5,7 +5,7 @@ projects**, an automatic feed of **London tech events**, a community **board**,
 a **toolbox** of useful tools, and a **"Work with us"** contact section.
 
 - **Live site:** https://full-stack-projects-e4m.pages.dev
-- **Group sign-in:** `Full Stack` / `***REMOVED***` (checked on the server)
+- **Group sign-in:** `Full Stack` — the password is a secret kept as a hash in the server environment and is **not** published in this repository.
 
 > 🇵🇱 **Polish version:** see [`README.pl.md`](README.pl.md).
 
@@ -59,8 +59,8 @@ a **toolbox** of useful tools, and a **"Work with us"** contact section.
   and sites, search and category filters.
 - **Work with us** — a services pitch and a project inquiry form; inquiries are
   visible to signed-in members only.
-- **Sign-in** — one group password, verified on the server and stored only as a
-  SHA-256 hash.
+- **Sign-in** — one group password, verified on the server against a SHA-256
+  hash kept in a **server environment secret** (never in the code or the repo).
 - **Shared data** — everything is stored server-side in Cloudflare KV, so it is
   the same for every visitor and persists across devices and refreshes.
 - **Pagination** — every list shows **6 items per page**, stacked one under
@@ -90,7 +90,7 @@ a **toolbox** of useful tools, and a **"Work with us"** contact section.
 │   ├── push_events.mjs            pushes London events into KV
 │   └── events.json                event source data
 ├── tests/
-│   ├── api.test.mjs               17 API + structural tests
+│   ├── api.test.mjs               19 API + structural tests
 │   └── static.test.mjs
 ├── docs/
 │   ├── ARCHITECTURE.md
@@ -154,8 +154,9 @@ split between human direction and AI execution.
 npm test
 ```
 
-17 tests cover the API (auth, CRUD, validation, edge cases) and the page
-structure (sections, assets, single-column layouts, pagination). The suite runs
+19 tests cover the API (auth, CRUD, validation, edge cases) and the page
+structure (sections, assets, single-column layouts, pagination, and a check that
+no secret or personal path is ever committed). The suite runs
 anywhere Node.js is available, so it can also be wired to a CI service. See
 [`docs/TESTING.md`](docs/TESTING.md).
 
@@ -164,6 +165,7 @@ anywhere Node.js is available, so it can also be wired to a CI service. See
 - [Architecture](docs/ARCHITECTURE.md) — how the app fits together.
 - [Testing](docs/TESTING.md) — what is tested and how to run it.
 - [AI disclosure](docs/AI-DISCLOSURE.md) — which AI built this and how.
+- [Project timeline](docs/TIMELINE.md) — what was done and roughly how long it took.
 - [Changelog](CHANGELOG.md).
 - [Polska wersja](README.pl.md).
 

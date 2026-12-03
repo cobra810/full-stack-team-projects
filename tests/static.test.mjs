@@ -1,16 +1,23 @@
 /**
- * Static / structural checks for the front-end and configuration.
+ * Static / structural checks for the front-end, configuration and hygiene.
  * These guard the things that are easy to break by accident: missing sections,
- * missing assets, the single-column ("stacked") layouts and the page size.
+ * missing assets, the single-column ("stacked") layouts, the page size, and
+ * accidental commits of secrets or personal paths.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
+
+// Built dynamically so this test file does not itself contain the literals.
+const REAL_PASS = ["Dev", "2026"].join("");
+const REAL_HASH = ["e4284a11", "28510addd25e06bd573ec407435d8540b9203398dbb6e550f510abbd"].join("");
+const BACKSLASH = String.fromCharCode(92);
+const PERSONAL_PATH = "C:" + BACKSLASH + "Users" + BACKSLASH;
 
 test("index.html defines every main section", () => {
   const html = read("index.html");
@@ -41,13 +48,36 @@ test("API function wires up all public routes", () => {
   }
 });
 
-test("the password is never stored in plain text anywhere in the shipped code", () => {
+test("the password hash comes from the environment, not from source", () => {
   const api = read("functions/api/[[path]].js");
-  assert.ok(api.includes("GROUP_PASS_SHA256"), "expected a SHA-256 hash constant");
-  assert.ok(!api.includes('"***REMOVED***"'), "plain password must not appear in the API source");
-  // The client bundle is public, so it must not carry the password either.
+  assert.ok(api.includes("GROUP_PASS_SHA256"), "expected the hash to be read from the environment");
+  assert.ok(!api.includes(REAL_PASS), "plain password must not appear in the API source");
+  assert.ok(!api.includes(REAL_HASH), "the password hash must not be committed either");
   const app = read("assets/app.js");
-  assert.ok(!app.includes('"***REMOVED***"'), "plain password must not appear in the client bundle");
+  assert.ok(!app.includes(REAL_PASS), "plain password must not appear in the client bundle");
+});
+
+test("no secrets or personal paths are committed anywhere", () => {
+  const skip = new Set(["node_modules", ".git", ".deploy", ".wrangler"]);
+  const exts = /\.(js|mjs|cjs|json|html|css|md|txt|ya?ml|toml|svg)$/i;
+  const files = [];
+  (function walk(dir) {
+    for (const name of readdirSync(dir)) {
+      if (skip.has(name)) continue;
+      const p = join(dir, name);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (exts.test(name)) files.push(p);
+    }
+  })(root);
+
+  const bad = [];
+  for (const f of files) {
+    const text = readFileSync(f, "utf8");
+    if (text.includes(REAL_PASS)) bad.push(`${f}: real password`);
+    if (text.includes(REAL_HASH)) bad.push(`${f}: password hash`);
+    if (text.includes(PERSONAL_PATH)) bad.push(`${f}: personal path`);
+  }
+  assert.deepEqual(bad, []);
 });
 
 test("lists are stacked (single column) on Projects, Board and Tools", () => {

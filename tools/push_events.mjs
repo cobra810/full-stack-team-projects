@@ -7,7 +7,8 @@
  *                  "venue": "London", "categories": ["AI"], "url", "source" }]
  *
  * - Merges by URL (no duplicates), keeps future events, drops past ones.
- * - Reads the Cloudflare token from the OpenBot Vault; never prints it.
+ * - Reads the Cloudflare token from CLOUDFLARE_API_TOKEN, or from the file
+ *   named by CLOUDFLARE_TOKEN_FILE; it never prints the token.
  */
 import { readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
@@ -15,12 +16,16 @@ import { randomUUID } from "node:crypto";
 const FILE = process.argv[2];
 if (!FILE) { console.error("usage: node tools/push_events.mjs events.json"); process.exit(1); }
 
-const VAULT = "***REMOVED***";
-const ACC = "***REMOVED***";
-const NS = "***REMOVED***";
+const ACC = process.env.CLOUDFLARE_ACCOUNT_ID || "***REMOVED***";
+const NS = process.env.CLOUDFLARE_KV_NAMESPACE_ID || "***REMOVED***";
 const API = `https://api.cloudflare.com/client/v4/accounts/${ACC}/storage/kv/namespaces/${NS}`;
 
-const token = readFileSync(VAULT, "utf8").trim();
+function readToken() {
+  if (process.env.CLOUDFLARE_API_TOKEN) return process.env.CLOUDFLARE_API_TOKEN.trim();
+  if (process.env.CLOUDFLARE_TOKEN_FILE) return readFileSync(process.env.CLOUDFLARE_TOKEN_FILE, "utf8").trim();
+  throw new Error("Set CLOUDFLARE_API_TOKEN (or CLOUDFLARE_TOKEN_FILE) before running this script.");
+}
+const token = readToken();
 const H = { Authorization: `Bearer ${token}` };
 
 const kvGet = async (key) => {

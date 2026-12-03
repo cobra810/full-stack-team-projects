@@ -8,7 +8,7 @@ dla społeczności, **skrzynka z narzędziami (Tools)** oraz sekcja
 **„Work with us"** dla firm i instytucji.
 
 - **Strona na żywo:** https://full-stack-projects-e4m.pages.dev
-- **Logowanie grupowe:** `Full Stack` / `***REMOVED***` (sprawdzane na serwerze)
+- **Logowanie grupowe:** `Full Stack` — hasło jest sekretem trzymanym jako skrót w środowisku serwera i **nie** jest publikowane w tym repozytorium.
 
 ---
 
@@ -95,7 +95,7 @@ dla społeczności, **skrzynka z narzędziami (Tools)** oraz sekcja
 │   ├── push_events.mjs            wrzuca wydarzenia londyńskie do KV
 │   └── events.json
 ├── tests/
-│   ├── api.test.mjs               17 testów API i struktury
+│   ├── api.test.mjs               19 testów API i struktury
 │   └── static.test.mjs
 ├── docs/
 │   ├── ARCHITECTURE.md            architektura
@@ -136,7 +136,7 @@ człowiek/AI) są w pliku [AI disclosure](docs/AI-DISCLOSURE.md).
 npm test
 ```
 
-17 testów sprawdza API (logowanie, tworzenie/edycja/usuwanie, walidację,
+19 testów sprawdza API (logowanie, tworzenie/edycja/usuwanie, walidację,
 przypadki brzegowe) oraz strukturę strony (sekcje, pliki, układ jednokolumnowy,
 stronicowanie). CI uruchamia je przy każdym push. Szczegóły:
 [`docs/TESTING.md`](docs/TESTING.md).
@@ -146,6 +146,7 @@ stronicowanie). CI uruchamia je przy każdym push. Szczegóły:
 - [Architektura](docs/ARCHITECTURE.md)
 - [Testy](docs/TESTING.md)
 - [O AI (jaki model, jak użyty)](docs/AI-DISCLOSURE.md)
+- [Harmonogram prac (ile czasu i na co)](docs/TIMELINE.md)
 - [Historia zmian](CHANGELOG.md)
 - [English README](README.md)
 

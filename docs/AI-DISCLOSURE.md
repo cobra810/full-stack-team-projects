@@ -86,7 +86,7 @@ This repository is kept as a small, real experiment in what AI can do today:
 
 - A complete product — UI, API, storage, auth, deployment — went from an idea to
   a live URL in a single working session.
-- The result is **tested** (17 automated tests), **documented** (this file and
+- The result is **tested** (19 automated tests), **documented** (this file and
   the README) and **version-controlled**.
 - A non-programmer could direct the work in plain language and get a working,
   deployed application — with the human still owning the decisions.

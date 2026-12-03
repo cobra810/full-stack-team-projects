@@ -25,8 +25,12 @@
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
 
-const GROUP_USER = "Full Stack";
-const GROUP_PASS_SHA256 = "***REMOVED***";
+// The group name is public; the password hash is a SECRET kept in the
+// environment (Cloudflare variable GROUP_PASS_SHA256), never in this file.
+// If the hash is missing, all writes are refused (fail closed).
+const DEFAULT_GROUP_USER = "Full Stack";
+const groupUser = (env) => env.GROUP_USER || DEFAULT_GROUP_USER;
+const groupHash = (env) => env.GROUP_PASS_SHA256 || "";
 
 const MAX_IMAGE_CHARS = 3_000_000; // ~2 MB binary after base64
 
@@ -39,11 +43,13 @@ async function sha256hex(text) {
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function authorized(request) {
+async function authorized(request, env) {
+  const hash = groupHash(env);
+  if (!hash) return false;
   const user = request.headers.get("X-Group-User") || "";
   const pass = request.headers.get("X-Group-Pass") || "";
-  if (user !== GROUP_USER) return false;
-  return (await sha256hex(pass)) === GROUP_PASS_SHA256;
+  if (user !== groupUser(env)) return false;
+  return (await sha256hex(pass)) === hash;
 }
 
 /* ---------------- projects ---------------- */
@@ -186,7 +192,7 @@ export async function onRequest(context) {
     try { body = await request.json(); } catch (_) {}
     const user = body.user || request.headers.get("X-Group-User") || "";
     const pass = body.pass || request.headers.get("X-Group-Pass") || "";
-    const ok = user === GROUP_USER && (await sha256hex(pass)) === GROUP_PASS_SHA256;
+    const ok = !!groupHash(env) && user === groupUser(env) && (await sha256hex(pass)) === groupHash(env);
     return ok ? json({ ok: true }) : unauthorized();
   }
 
@@ -230,7 +236,7 @@ export async function onRequest(context) {
     return json(await readProjects(env));
   }
 
-  if (!(await authorized(request))) return unauthorized();
+  if (!(await authorized(request, env))) return unauthorized();
 
   /* ----- contact: member read / delete ----- */
   if (path === "/api/contact" && method === "GET") {
