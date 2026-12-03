@@ -32,6 +32,20 @@ dla społeczności, **skrzynka z narzędziami (Tools)** oraz sekcja
 
 ---
 
+## Spis treści
+
+- [Zrzuty ekranu](#zrzuty-ekranu)
+- [Co potrafi](#co-potrafi) — co robi aplikacja
+- [Technologie](#technologie)
+- [Struktura projektu](#struktura-projektu)
+- [Jak uruchomić](#jak-uruchomić) — uruchom i wdróż sam
+- [Jak powstało (AI / vibe coding)](#jak-powstało-ai--vibe-coding)
+- [Testy](#testy) — 19 testów automatycznych
+- [Dokumentacja](#dokumentacja) — architektura, testy, harmonogram i koszt
+- [Licencja](#licencja)
+
+---
+
 ## Zrzuty ekranu
 
 | Start / Projekty | Wydarzenia (automatyczne) |

@@ -31,6 +31,21 @@ a **toolbox** of useful tools, and a **"Work with us"** contact section.
 
 ---
 
+## Table of contents
+
+- [Screenshots](#screenshots)
+- [Features](#features) — what the app does
+- [Tech stack](#tech-stack)
+- [Project structure](#project-structure)
+- [Getting started](#getting-started) — run and deploy it yourself
+- [API](#api) — endpoints and auth
+- [How it was built (AI / vibe coding)](#how-it-was-built-ai--vibe-coding)
+- [Testing](#testing) — 19 automated tests
+- [Documentation](#documentation) — architecture, testing, timeline & cost
+- [License](#license)
+
+---
+
 ## Screenshots
 
 | Home / Projects | Events (auto) |
