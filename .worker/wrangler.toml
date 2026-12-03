@@ -1,0 +1,23 @@
+name = "full-stack-team-projects"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+# Serves the static site (the parent folder) and the /api routes together.
+[assets]
+directory = "../"
+binding = "ASSETS"
+
+# One Durable Object instance keeps the shared project list.
+[durable_objects]
+bindings = [
+  { name = "STORE", class_name = "Store" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Store"]
+
+[vars]
+GROUP_USER = "Full Stack"
+# SHA-256 of the group password (the password itself is never stored here).
+GROUP_PASS_SHA256 = "***REMOVED***"

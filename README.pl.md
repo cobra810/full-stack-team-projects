@@ -1,0 +1,131 @@
+# Full Stack — Projekty zespołu
+
+> 🇬🇧 Wersja angielska (główna): [`README.md`](README.md)
+
+Prosta strona dla grupy programistów: wspólne **portfolio projektów**,
+automatyczna lista **wydarzeń technologicznych w Londynie**, tablica **Board**
+dla społeczności, **skrzynka z narzędziami (Tools)** oraz sekcja
+**„Work with us"** dla firm i instytucji.
+
+- **Strona na żywo:** https://full-stack-projects-e4m.pages.dev
+- **Logowanie grupowe:** `Full Stack` / `***REMOVED***` (sprawdzane na serwerze)
+
+> 🤖 **Ten projekt zbudował agent AI.** Szczegóły (jaki model, co zrobił
+> człowiek, a co AI) są w pliku [AI disclosure](docs/AI-DISCLOSURE.md).
+
+---
+
+## Zrzuty ekranu
+
+| Start / Projekty | Wydarzenia (automatyczne) |
+|---|---|
+| ![Start](screenshots/01-home.png) | ![Wydarzenia](screenshots/02-events.png) |
+
+| Board | Work with us |
+|---|---|
+| ![Board](screenshots/03-board.png) | ![Work with us](screenshots/04-work-with-us.png) |
+
+| Tools (osobna podstrona) |
+|---|
+| ![Tools](screenshots/05-tools.png) |
+
+---
+
+## Co potrafi
+
+- **Projects** — wspólna lista projektów. Każdy wpis ma autora, repozytorium
+  GitHub, stronę, tagi, datę i opcjonalne zdjęcie podglądowe (zmniejszane w
+  przeglądarce).
+- **Events (automatycznie)** — nadchodzące wydarzenia w Londynie (AI, startupy,
+  tech, kodowanie, IT, cyberbezpieczeństwo, krypto), odświeżane przez
+  zaplanowane zadanie.
+- **Board** — tablica społeczności: newsy, linki i zdjęcia. Członkowie dodają,
+  wszyscy czytają.
+- **Tools** — osobna podstrona (otwierana z górnej nawigacji) z przydatnymi
+  narzędziami i stronami, z wyszukiwaniem i filtrami kategorii.
+- **Work with us** — oferta usług i formularz zapytań; zapytania widzą tylko
+  zalogowani członkowie.
+- **Logowanie** — jedno hasło grupowe, sprawdzane na serwerze i przechowywane
+  wyłącznie jako skrót SHA-256.
+- **Wspólne dane** — wszystko leży na serwerze (Cloudflare KV), więc każdy widzi
+  to samo, niezależnie od komputera i po odświeżeniu.
+- **Stronicowanie** — każda lista pokazuje **6 pozycji na stronę**, jedna pod
+  drugą.
+
+## Technologie
+
+- **Front:** czysty HTML, CSS i JavaScript (moduły ES) — bez frameworka i bez
+  kroku budowania.
+- **Backend:** funkcja Cloudflare **Pages Function** (`/api/*`).
+- **Dane:** magazyn Cloudflare **KV**.
+- **Hosting:** Cloudflare **Pages**.
+- **Testy:** wbudowany runner testów Node.js (`node --test`).
+
+## Struktura projektu
+
+```
+.
+├── index.html                     układ strony
+├── assets/
+│   ├── style.css                  wygląd i responsywność
+│   ├── app.js                     dane, UI, logowanie, stronicowanie, router Tools
+│   ├── icon.png                   logo (zdjęcie)
+│   ├── favicon.png                ikona strony
+│   └── apple-touch-icon.png
+├── functions/api/[[path]].js      Cloudflare Pages Function (API)
+├── data/projects.json             pusty zasiew (używany tylko bez backendu)
+├── tools/
+│   ├── push_events.mjs            wrzuca wydarzenia londyńskie do KV
+│   └── events.json
+├── tests/
+│   ├── api.test.mjs               17 testów API i struktury
+│   └── static.test.mjs
+├── docs/
+│   ├── ARCHITECTURE.md            architektura
+│   ├── TESTING.md                 testy
+│   └── AI-DISCLOSURE.md           o budowaniu przez AI
+├── screenshots/                   zrzuty użyte w README
+├── .github/workflows/ci.yml       testy przy każdym push / PR
+├── CHANGELOG.md
+└── LICENSE
+```
+
+## Jak uruchomić
+
+Wymaga **Node.js 20+**. Nie trzeba nic instalować.
+
+```bash
+# Testy
+npm test
+
+# Podgląd lokalnie (środowisko Cloudflare Pages, Wrangler)
+npm start
+
+# Wdrożenie na Cloudflare Pages
+npm run deploy
+```
+
+Magazyn KV jest podpięty do projektu Pages jako `PROJECTS_KV`.
+
+## Testy
+
+```bash
+npm test
+```
+
+17 testów sprawdza API (logowanie, tworzenie/edycja/usuwanie, walidację,
+przypadki brzegowe) oraz strukturę strony (sekcje, pliki, układ jednokolumnowy,
+stronicowanie). CI uruchamia je przy każdym push. Szczegóły:
+[`docs/TESTING.md`](docs/TESTING.md).
+
+## Dokumentacja
+
+- [Architektura](docs/ARCHITECTURE.md)
+- [Testy](docs/TESTING.md)
+- [O AI (jaki model, jak użyty)](docs/AI-DISCLOSURE.md)
+- [Historia zmian](CHANGELOG.md)
+- [English README](README.md)
+
+## Licencja
+
+[MIT](LICENSE) © 2026 Full Stack team

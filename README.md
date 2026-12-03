@@ -1,0 +1,149 @@
+# Full Stack — Team Projects
+
+A small, dependency-free web app for a developer group: a shared **portfolio of
+projects**, an automatic feed of **London tech events**, a community **board**,
+a **toolbox** of useful tools, and a **"Work with us"** contact section.
+
+- **Live site:** https://full-stack-projects-e4m.pages.dev
+- **Group sign-in:** `Full Stack` / `***REMOVED***` (checked on the server)
+
+> 🇵🇱 **Polish version:** see [`README.pl.md`](README.pl.md).
+
+> 🤖 **This project was built by an AI agent.** Read the full
+> [AI disclosure](docs/AI-DISCLOSURE.md) — which model was used, what the human
+> did and what the AI did.
+
+---
+
+## Screenshots
+
+| Home / Projects | Events (auto) |
+|---|---|
+| ![Home](screenshots/01-home.png) | ![Events](screenshots/02-events.png) |
+
+| Board | Work with us |
+|---|---|
+| ![Board](screenshots/03-board.png) | ![Work with us](screenshots/04-work-with-us.png) |
+
+| Tools (sub-page) |
+|---|
+| ![Tools](screenshots/05-tools.png) |
+
+---
+
+## Features
+
+- **Projects** — a shared list. Each entry has an author, a GitHub repository, a
+  live site, tags, a date and an optional preview image (resized in the browser).
+- **Events (automatic)** — upcoming London events (AI, startups, tech, coding,
+  IT, cybersecurity, crypto) refreshed by a scheduled routine.
+- **Board** — a community wall for news, links and photos; members post, everyone
+  reads.
+- **Tools** — a separate sub-page (opened from the navigation) with useful tools
+  and sites, search and category filters.
+- **Work with us** — a services pitch and a project inquiry form; inquiries are
+  visible to signed-in members only.
+- **Sign-in** — one group password, verified on the server and stored only as a
+  SHA-256 hash.
+- **Shared data** — everything is stored server-side in Cloudflare KV, so it is
+  the same for every visitor and persists across devices and refreshes.
+- **Pagination** — every list shows **6 items per page**, stacked one under
+  another.
+
+## Tech stack
+
+- **Front end:** plain HTML, CSS and JavaScript (ES modules) — no framework, no
+  build step.
+- **Back end:** a Cloudflare **Pages Function** (`/api/*`).
+- **Storage:** Cloudflare **KV** namespace.
+- **Hosting:** Cloudflare **Pages**.
+- **Tests:** Node.js built-in test runner (`node --test`).
+
+## Project structure
+
+```
+.
+├── index.html                     page structure
+├── assets/
+│   ├── style.css                  design + responsive layout
+│   ├── app.js                     data, UI, auth, pagination, tools router
+│   └── favicon.svg
+├── functions/api/[[path]].js      Cloudflare Pages Function (the API)
+├── data/projects.json             empty seed (used only if there is no backend)
+├── tools/
+│   ├── push_events.mjs            pushes London events into KV
+│   └── events.json                event source data
+├── tests/
+│   ├── api.test.mjs               17 API + structural tests
+│   └── static.test.mjs
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── TESTING.md
+│   └── AI-DISCLOSURE.md
+├── screenshots/                   images used in this README
+├── CHANGELOG.md
+└── LICENSE
+```
+
+## Getting started
+
+Requires **Node.js 20+**. There are no dependencies to install.
+
+```bash
+# Run the tests
+npm test
+
+# Preview locally with the Cloudflare Pages runtime (Wrangler)
+npm start
+
+# Deploy to Cloudflare Pages
+npm run deploy
+```
+
+The KV namespace is bound to the Pages project as `PROJECTS_KV`.
+
+## API
+
+All write endpoints require the headers `X-Group-User` and `X-Group-Pass`.
+
+| Method | Path | Auth | Purpose |
+|--------|------|------|---------|
+| GET | `/api/projects` | public | list projects |
+| POST | `/api/verify` | body | check credentials |
+| POST | `/api/projects` | headers | create project |
+| PUT | `/api/projects/:id` | headers | update project |
+| DELETE | `/api/projects/:id` | headers | delete project |
+| GET | `/api/events` | public | list London events |
+| GET | `/api/tools` | public | list tools |
+| POST | `/api/tools` | headers | create tool |
+| PUT | `/api/tools/:id` | headers | update tool |
+| DELETE | `/api/tools/:id` | headers | delete tool |
+| GET | `/api/board` | public | list board posts |
+| POST | `/api/board` | headers | create board post |
+| DELETE | `/api/board/:id` | headers | delete board post |
+| POST | `/api/contact` | public | submit an inquiry |
+| GET | `/api/contact` | headers | list inquiries |
+| DELETE | `/api/contact/:id` | headers | delete inquiry |
+
+## Testing
+
+```bash
+npm test
+```
+
+17 tests cover the API (auth, CRUD, validation, edge cases) and the page
+structure (sections, assets, single-column layouts, pagination). The suite runs
+anywhere Node.js is available, so it can also be wired to a CI service. See
+[`docs/TESTING.md`](docs/TESTING.md).
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md) — how the app fits together.
+- [Testing](docs/TESTING.md) — what is tested and how to run it.
+- [AI disclosure](docs/AI-DISCLOSURE.md) — which AI built this and how.
+- [Changelog](CHANGELOG.md).
+- [Polska wersja](README.pl.md).
+
+## License
+
+[MIT](LICENSE) © 2026 Full Stack team

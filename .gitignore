@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Cloudflare / Wrangler local state
+.wrangler/
+.dev.vars
+.deploy/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

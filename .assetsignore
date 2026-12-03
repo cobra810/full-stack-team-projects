@@ -1,0 +1,17 @@
+# Files that must NOT be uploaded to the public Cloudflare Pages deployment.
+.worker
+.wrangler
+.assetsignore
+.gitignore
+.git
+.github
+README.md
+README*.md
+LICENSE
+CHANGELOG.md
+package.json
+package-lock.json
+tests
+docs
+screenshots
+tools

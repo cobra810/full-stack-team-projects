@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Full Stack — Team Projects</title>
+<meta name="description" content="Showcase of projects built by our team: authors, GitHub repositories and live demos." />
+<link rel="icon" href="assets/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/">
+      <img class="brand-mark" src="assets/icon.png" alt="Full Stack logo" />
+      <span class="brand-name">Full Stack</span>
+    </a>
+    <nav class="nav">
+      <a href="#projects">Projects</a>
+      <a href="#events">Events</a>
+      <a href="#board">Board</a>
+      <a href="#tools">Tools</a>
+      <a href="#work">Work with us</a>
+      <a href="#about">About</a>
+      <button id="loginBtn" class="btn btn-ghost" type="button">Sign in</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Team portfolio</p>
+      <h1>What our team has built.</h1>
+      <p class="lead">
+        A living list of projects by our group. Everyone can browse; only members
+        signed in with the group password can add or edit an entry.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">Browse projects</a>
+        <button id="addBtn" class="btn btn-ghost hidden" type="button">+ Add project</button>
+      </div>
+      <div id="sessionBar" class="session-bar hidden">
+        <span>Signed in as <strong id="sessionUser"></strong></span>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">Sign out</button>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <div class="toolbar">
+        <input id="search" class="input" type="search" placeholder="Search by project, author or tech…" />
+        <div id="tags" class="tags"></div>
+      </div>
+      <div id="count" class="count"></div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <div id="pager" class="pager"></div>
+      <p id="empty" class="empty hidden">No projects yet. Signed-in members can add the first one.</p>
+    </section>
+
+    <section id="events" class="events">
+      <div class="board-head">
+        <div>
+          <p class="eyebrow">Auto-updated</p>
+          <h2>London events</h2>
+          <p class="muted">AI, startups, tech, coding, IT, cybersecurity and crypto — refreshed automatically.</p>
+        </div>
+      </div>
+      <div id="eventsList" class="events-list"></div>
+      <div id="eventsPager" class="pager"></div>
+      <p id="eventsEmpty" class="empty hidden">No events yet — the automatic feed is warming up.</p>
+    </section>
+
+    <section id="board" class="board">
+      <div class="board-head">
+        <div>
+          <p class="eyebrow">Community</p>
+          <h2>Board</h2>
+          <p class="muted">News, links and photos from the group — anyone can read, members can post.</p>
+        </div>
+        <button id="postBtn" class="btn btn-primary hidden" type="button">+ New post</button>
+      </div>
+      <div id="boardFeed" class="board-feed"></div>
+      <div id="postsPager" class="pager"></div>
+      <p id="boardEmpty" class="empty hidden">No posts yet. Signed-in members can post the first update.</p>
+    </section>
+
+    <section id="toolsView" class="tools-view">
+      <div class="board-head">
+        <div>
+          <p class="eyebrow">Toolbox</p>
+          <h2>Tools</h2>
+          <p class="muted">Handy tools, sites and services we use to build, design and ship. Members can add their own picks.</p>
+        </div>
+        <div class="tools-actions">
+          <a class="btn btn-ghost" href="#/">‹ Back to site</a>
+          <button id="addToolBtn" class="btn btn-primary hidden" type="button">+ Add tool</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="toolSearch" class="input" type="search" placeholder="Search tools by name or category…" />
+        <div id="toolTags" class="tags"></div>
+      </div>
+      <div id="toolCount" class="count"></div>
+      <div id="toolsGrid" class="tools-grid" aria-live="polite"></div>
+      <div id="toolsPager" class="pager"></div>
+      <p id="toolsEmpty" class="empty hidden">No tools yet. Signed-in members can add the first one.</p>
+    </section>
+
+    <section id="work" class="work">
+      <div class="work-grid">
+        <div class="work-intro">
+          <p class="eyebrow">Hire the team</p>
+          <h2>Work with us</h2>
+          <p>We design and build software, AI and data products — from a first prototype to a production system. Companies, corporations and institutions bring us a problem or an idea, and we turn it into something that works.</p>
+          <ul class="work-list">
+            <li>Product design and full-stack web / app development</li>
+            <li>AI, automation and data platforms</li>
+            <li>Cloud, APIs and integrations</li>
+            <li>Research, prototyping and technical due diligence</li>
+          </ul>
+          <p class="muted">Tell us about your project and we will reply with a plan and clear next steps.</p>
+        </div>
+        <form id="contactForm" class="card contact-card">
+          <h3>Start a project</h3>
+          <label class="field"><span>Your name *</span><input id="c_name" class="input" required /></label>
+          <label class="field"><span>Email *</span><input id="c_email" class="input" type="email" required /></label>
+          <label class="field"><span>Company / institution</span><input id="c_org" class="input" /></label>
+          <label class="field"><span>About your project *</span><textarea id="c_message" class="input" rows="4" required placeholder="What do you want to build? Goals, timeline, budget range…"></textarea></label>
+          <p id="contactMsg" class="note hidden"></p>
+          <div class="dialog-actions"><button type="submit" class="btn btn-primary">Send request</button></div>
+        </form>
+      </div>
+      <div id="inquiriesWrap" class="inquiries hidden">
+        <h3>Inquiries <span id="inqCount" class="muted"></span></h3>
+        <div id="inquiriesList" class="inquiries-list"></div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About</h2>
+      <p>
+        This page is public and read-only for visitors. Members with the group
+        password can add, edit and remove projects. Each entry lists the author,
+        the project name, a GitHub repository and, when available, a live demo.
+      </p>
+      <p id="storageNote" class="note"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> Full Stack</span>
+    <span>Built with plain HTML, CSS &amp; JavaScript.</span>
+  </footer>
+
+  <!-- Sign-in dialog -->
+  <dialog id="loginDialog" class="dialog">
+    <form id="loginForm" method="dialog">
+      <h2>Member sign in</h2>
+      <p class="muted">Use the group credentials to unlock editing.</p>
+      <label class="field">
+        <span>Name</span>
+        <input id="loginUser" name="user" class="input" autocomplete="username" required />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="loginPass" name="pass" class="input" type="password" autocomplete="current-password" required />
+      </label>
+      <p id="loginError" class="error hidden"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add / edit dialog -->
+  <dialog id="editDialog" class="dialog dialog-wide">
+    <form id="editForm" method="dialog">
+      <h2 id="editTitle">Add project</h2>
+      <div class="grid-form">
+        <label class="field">
+          <span>Author name *</span>
+          <input id="f_author" class="input" required />
+        </label>
+        <label class="field">
+          <span>Project name *</span>
+          <input id="f_name" class="input" required />
+        </label>
+        <label class="field">
+          <span>GitHub repository</span>
+          <input id="f_repo" class="input" type="url" placeholder="https://github.com/…" />
+        </label>
+        <label class="field">
+          <span>Live website</span>
+          <input id="f_site" class="input" type="url" placeholder="https://…" />
+        </label>
+        <label class="field">
+          <span>Technologies (comma separated)</span>
+          <input id="f_tags" class="input" placeholder="JavaScript, Python, AI" />
+        </label>
+        <label class="field">
+          <span>Date</span>
+          <input id="f_date" class="input" type="date" />
+        </label>
+        <label class="field field-full">
+          <span>Description</span>
+          <textarea id="f_desc" class="input" rows="3" placeholder="What does this project do?"></textarea>
+        </label>
+        <label class="field field-full">
+          <span>Preview image (optional)</span>
+          <input id="f_image" class="input" type="file" accept="image/*" />
+        </label>
+      </div>
+      <p id="editError" class="error hidden"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-danger" id="deleteBtn" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="cardTpl">
+    <article class="card">
+      <div class="card-main">
+        <div class="card-top">
+          <h3 class="card-title"></h3>
+          <span class="card-date"></span>
+        </div>
+        <p class="card-author"></p>
+        <p class="card-desc"></p>
+        <div class="card-tags"></div>
+        <div class="card-links"></div>
+        <div class="card-admin">
+          <button class="btn btn-ghost btn-sm" data-edit>Edit</button>
+        </div>
+      </div>
+      <img class="card-image" alt="Project preview" />
+    </article>
+  </template>
+
+  <!-- New board post dialog -->
+  <dialog id="postDialog" class="dialog">
+    <form id="postForm" method="dialog">
+      <h2>New post</h2>
+      <label class="field">
+        <span>Message</span>
+        <textarea id="p_text" class="input" rows="3" placeholder="What's happening? e.g. AI meetup in London…"></textarea>
+      </label>
+      <label class="field">
+        <span>Link (optional)</span>
+        <input id="p_link" class="input" type="url" placeholder="https://…" />
+      </label>
+      <label class="field">
+        <span>Photo (optional)</span>
+        <input id="p_image" class="input" type="file" accept="image/*" />
+      </label>
+      <p id="postError" class="error hidden"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Post</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="postTpl">
+    <article class="post">
+      <div class="post-top">
+        <span class="post-author"></span>
+        <span class="post-date"></span>
+      </div>
+      <p class="post-text"></p>
+      <a class="post-image-link" target="_blank" rel="noopener noreferrer"><img class="post-image" alt="Post photo" /></a>
+      <a class="post-link" target="_blank" rel="noopener noreferrer"></a>
+      <div class="post-admin"><button class="btn btn-ghost btn-sm" data-del type="button">Delete</button></div>
+    </article>
+  </template>
+
+  <template id="eventTpl">
+    <article class="event">
+      <div class="event-date"><span class="d"></span><span class="m"></span></div>
+      <div class="event-body">
+        <h3 class="event-title"></h3>
+        <p class="event-meta"></p>
+        <div class="event-cats"></div>
+        <a class="event-link" target="_blank" rel="noopener noreferrer">Details</a>
+      </div>
+    </article>
+  </template>
+
+  <!-- Add / edit tool dialog -->
+  <dialog id="toolDialog" class="dialog">
+    <form id="toolForm" method="dialog">
+      <h2 id="toolTitle">Add tool</h2>
+      <label class="field">
+        <span>Tool name *</span>
+        <input id="t_name" class="input" required />
+      </label>
+      <label class="field">
+        <span>Website / link *</span>
+        <input id="t_url" class="input" type="url" placeholder="https://…" required />
+      </label>
+      <label class="field">
+        <span>Category (comma separated)</span>
+        <input id="t_tags" class="input" placeholder="Dev, AI, Design" />
+      </label>
+      <label class="field">
+        <span>Description</span>
+        <textarea id="t_desc" class="input" rows="3" placeholder="What is it good for?"></textarea>
+      </label>
+      <label class="field">
+        <span>Added by</span>
+        <input id="t_author" class="input" />
+      </label>
+      <p id="toolError" class="error hidden"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-danger" id="deleteToolBtn" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="toolTpl">
+    <article class="tool">
+      <div class="tool-head">
+        <span class="tool-badge"></span>
+        <div class="tool-title-wrap">
+          <h3 class="tool-name"></h3>
+          <span class="tool-date"></span>
+        </div>
+      </div>
+      <p class="tool-desc"></p>
+      <div class="tool-cats"></div>
+      <div class="tool-foot">
+        <a class="tool-link" target="_blank" rel="noopener noreferrer">Open ↗</a>
+        <span class="tool-author"></span>
+      </div>
+      <div class="tool-admin"><button class="btn btn-ghost btn-sm" data-edit type="button">Edit</button></div>
+    </article>
+  </template>
+
+  <template id="inquiryTpl">
+    <article class="inquiry">
+      <div class="inquiry-top"><strong class="inq-name"></strong><span class="inq-date"></span></div>
+      <div class="inq-contact"></div>
+      <p class="inq-message"></p>
+      <div class="post-admin"><button class="btn btn-ghost btn-sm" data-del type="button">Delete</button></div>
+    </article>
+  </template>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
