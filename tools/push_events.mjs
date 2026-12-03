@@ -16,8 +16,12 @@ import { randomUUID } from "node:crypto";
 const FILE = process.argv[2];
 if (!FILE) { console.error("usage: node tools/push_events.mjs events.json"); process.exit(1); }
 
-const ACC = process.env.CLOUDFLARE_ACCOUNT_ID || "***REMOVED***";
-const NS = process.env.CLOUDFLARE_KV_NAMESPACE_ID || "***REMOVED***";
+const ACC = process.env.CLOUDFLARE_ACCOUNT_ID;
+const NS = process.env.CLOUDFLARE_KV_NAMESPACE_ID;
+if (!ACC || !NS) {
+  console.error("Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_KV_NAMESPACE_ID before running this script.");
+  process.exit(1);
+}
 const API = `https://api.cloudflare.com/client/v4/accounts/${ACC}/storage/kv/namespaces/${NS}`;
 
 function readToken() {

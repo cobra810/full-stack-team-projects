@@ -112,7 +112,7 @@ npx wrangler pages deploy . --project-name=full-stack-projects --branch=main
 ```
 
 The KV namespace is bound to the Pages project as `PROJECTS_KV`
-(namespace id `***REMOVED***`).
+(its id is kept in the deployment environment, not in this repository).
 
 The `.worker/` folder holds an older, unused standalone-Worker variant of the
 API. It is kept for reference only and is ignored by the Pages deployment.
