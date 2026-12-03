@@ -37,6 +37,7 @@ dla społeczności, **skrzynka z narzędziami (Tools)** oraz sekcja
 - [Zrzuty ekranu](#zrzuty-ekranu)
 - [Co potrafi](#co-potrafi) — co robi aplikacja
 - [Technologie](#technologie)
+- [Bezpieczeństwo](#bezpieczeństwo) — jak jest chronione
 - [Struktura projektu](#struktura-projektu)
 - [Jak uruchomić](#jak-uruchomić) — uruchom i wdróż sam
 - [Jak powstało (AI / vibe coding)](#jak-powstało-ai--vibe-coding)
@@ -91,6 +92,25 @@ dla społeczności, **skrzynka z narzędziami (Tools)** oraz sekcja
 - **Dane:** magazyn Cloudflare **KV**.
 - **Hosting:** Cloudflare **Pages**.
 - **Testy:** wbudowany runner testów Node.js (`node --test`).
+
+## Bezpieczeństwo
+
+Bezpieczeństwo było **wymogiem od samego początku**, a nie dodatkiem:
+
+- **Logowanie po stronie serwera.** Hasło grupowe nigdy nie trafia do przeglądarki
+  ani do osób trzecich; serwer porównuje **skrót SHA-256**.
+- **Skrót jest sekretem serwera** (`GROUP_PASS_SHA256`), nigdy w kodzie. Jeśli go
+  brak — API **odmawia wszystkiego** (fail closed).
+- **Brak danych logowania w repozytorium.** Testy automatyczne przerywają build,
+  jeśli hasło, skrót lub prywatna ścieżka trafi do repo.
+- **Zapis jest chroniony.** Każde dodanie/edycja/usunięcie wymaga poprawnych danych
+  logowania; gość może tylko czytać.
+- **Wdrażane są tylko pliki publiczne.** Testy i dokumentacja nie są serwowane
+  ze strony.
+- **Walidacja i limity danych.** E-mail jest sprawdzany, pola tekstowe mają limity
+  długości, a zdjęcia — limit rozmiaru i kompresję w przeglądarce.
+- **Zwalidowany kod.** W3C HTML (0 komunikatów) i CSS (0 błędów).
+- **HTTPS wszędzie**, a sekrety trzymane są w sejfie poza kodem.
 
 ## Struktura projektu
 

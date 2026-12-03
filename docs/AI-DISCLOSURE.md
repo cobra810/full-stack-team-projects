@@ -80,6 +80,26 @@ AI **finds and fixes its own mistakes quickly**, because it can build, deploy an
 test in one loop — and that the automated test suite (`npm test`) now guards the
 behaviour so a later change cannot silently break it.
 
+## The working model: a human director, an AI builder
+
+What this experiment shows is not merely "an AI wrote some code". It shows a
+working model a company can use **today**:
+
+- The **human is the creator and verifier** — they set the goal, make the
+  product and security decisions, review the result, and stay accountable.
+- The **AI is the builder** — it writes, deploys, tests and iterates at speed,
+  inside the guardrails the human sets.
+- **Security is a first-class requirement from the start**, because the person
+  directing the work makes it one. In this project that meant: server-side
+  hashed authentication, the password hash kept in a server secret (fail-closed
+  if absent), no credentials committed (enforced by tests), only public files
+  deployed, input validation and size limits, and validated markup.
+
+The scarce skill shifts from *typing code* to **judgement**: deciding what to
+build, what "good" looks like, and what must never be compromised. That is
+precisely the role a company needs a person to hold — and the part an AI cannot
+be accountable for.
+
 ## Why this is a useful test
 
 This repository is kept as a small, real experiment in what AI can do today:

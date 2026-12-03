@@ -36,6 +36,7 @@ a **toolbox** of useful tools, and a **"Work with us"** contact section.
 - [Screenshots](#screenshots)
 - [Features](#features) — what the app does
 - [Tech stack](#tech-stack)
+- [Security](#security) — how it is protected
 - [Project structure](#project-structure)
 - [Getting started](#getting-started) — run and deploy it yourself
 - [API](#api) — endpoints and auth
@@ -89,6 +90,26 @@ a **toolbox** of useful tools, and a **"Work with us"** contact section.
 - **Storage:** Cloudflare **KV** namespace.
 - **Hosting:** Cloudflare **Pages**.
 - **Tests:** Node.js built-in test runner (`node --test`).
+
+## Security
+
+Security was treated as a **first-class requirement from the start**, not an
+afterthought:
+
+- **Server-side authentication.** The group password never reaches a third party
+  or the browser; the server compares a **SHA-256 hash**.
+- **The hash is a server secret** (`GROUP_PASS_SHA256`), never in the code. If it
+  is missing, the API **fails closed** (all writes are refused).
+- **No credentials in the repository.** Automated tests fail if a password, hash
+  or personal path is ever committed.
+- **Writes are protected.** Every create/update/delete needs valid credentials;
+  public visitors can only read.
+- **Only public files are deployed.** Tests and documentation are never served
+  from the live site.
+- **Input validation and limits.** E-mail is validated, text fields are length
+  limited, and images are size-capped and compressed in the browser.
+- **Validated markup.** W3C HTML (0 messages) and CSS (0 errors).
+- **HTTPS everywhere**, and secrets live in a vault outside the code.
 
 ## Project structure
 
