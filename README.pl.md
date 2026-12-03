@@ -146,7 +146,7 @@ stronicowanie). CI uruchamia je przy każdym push. Szczegóły:
 - [Architektura](docs/ARCHITECTURE.md)
 - [Testy](docs/TESTING.md)
 - [O AI (jaki model, jak użyty)](docs/AI-DISCLOSURE.md)
-- [Harmonogram prac (ile czasu i na co)](docs/TIMELINE.md)
+- [Harmonogram prac (ile czasu i na co)](docs/TIMELINE.pl.md)
 - [Historia zmian](CHANGELOG.md)
 - [English README](README.md)
 

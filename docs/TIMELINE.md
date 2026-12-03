@@ -1,5 +1,7 @@
 # Project timeline — what was done, and roughly how long it took
 
+> 🇵🇱 Polish version: [`TIMELINE.pl.md`](TIMELINE.pl.md)
+
 This page records **how the project was built and where the time went**. It is
 part of the *vibe-coding* experiment: a human described what they wanted in
 plain language, and an AI agent did the work. Times are **approximate** and
