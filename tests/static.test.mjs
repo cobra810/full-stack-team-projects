@@ -35,7 +35,7 @@ test("top navigation links to every section, including Tools", () => {
 
 test("index.html references assets that exist on disk", () => {
   const html = read("index.html");
-  for (const f of ["assets/style.css", "assets/app.js", "assets/favicon.png", "assets/icon.png"]) {
+  for (const f of ["assets/style.css", "assets/app.js", "assets/favicon.svg"]) {
     assert.ok(html.includes(f), `not referenced in HTML: ${f}`);
     assert.ok(existsSync(join(root, f)), `missing file: ${f}`);
   }
