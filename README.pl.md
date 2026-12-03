@@ -10,8 +10,25 @@ dla społeczności, **skrzynka z narzędziami (Tools)** oraz sekcja
 - **Strona na żywo:** https://full-stack-projects-e4m.pages.dev
 - **Logowanie grupowe:** `Full Stack` / `***REMOVED***` (sprawdzane na serwerze)
 
-> 🤖 **Ten projekt zbudował agent AI.** Szczegóły (jaki model, co zrobił
-> człowiek, a co AI) są w pliku [AI disclosure](docs/AI-DISCLOSURE.md).
+---
+
+> ## 🤖 Eksperyment „vibe coding" — zbudowane w 100% przez agenta AI
+>
+> **Żadnej linijki kodu w tym repozytorium nie napisał człowiek.** Cały kod — HTML,
+> CSS, JavaScript, API serverless, testy i dokumentację — napisał i wdrożył
+> autonomiczny agent AI:
+>
+> - **Agent:** teammate OpenBot `CEO` (działa lokalnie na komputerze człowieka)
+> - **Model:** `deepseek/deepseek-v4.1-flash` przez OpenRouter
+> - **Narzędzia:** harness `pi` (shell, pliki, przeglądarka, wdrożenie)
+>
+> Człowiek wyznaczył cel, podejmował decyzje o produkcie i treści, dał dostępy
+> i sprawdzał wynik. Cała reszta to praca AI.
+>
+> To repozytorium jest **eksperymentem** w *vibe codingu* — budowaniu oprogramowania
+> przez opisywanie intencji zwykłym językiem i pozwoleniu, by kod pisało AI.
+> Pełne szczegóły i uczciwy opis błędów, które AI znalazło i naprawiło:
+> **[docs/AI-DISCLOSURE.md](docs/AI-DISCLOSURE.md)**.
 
 ---
 
@@ -106,6 +123,12 @@ npm run deploy
 ```
 
 Magazyn KV jest podpięty do projektu Pages jako `PROJECTS_KV`.
+
+## Jak powstało (AI / vibe coding)
+
+Cały projekt to **eksperyment z AI**: autonomiczny agent napisał go i wdrożył na
+podstawie poleceń zwykłym językiem. Szczegóły (model, narzędzia, podział pracy
+człowiek/AI) są w pliku [AI disclosure](docs/AI-DISCLOSURE.md).
 
 ## Testy
 

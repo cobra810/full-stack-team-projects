@@ -9,9 +9,25 @@ a **toolbox** of useful tools, and a **"Work with us"** contact section.
 
 > 🇵🇱 **Polish version:** see [`README.pl.md`](README.pl.md).
 
-> 🤖 **This project was built by an AI agent.** Read the full
-> [AI disclosure](docs/AI-DISCLOSURE.md) — which model was used, what the human
-> did and what the AI did.
+---
+
+> ## 🤖 Vibe-coding experiment — built 100% by an AI agent
+>
+> **No code in this repository was written by a human.** Every line — HTML, CSS,
+> JavaScript, the serverless API, the tests and the documentation — was written
+> and deployed by an autonomous AI agent:
+>
+> - **Agent:** OpenBot teammate `CEO` (running locally on the human's computer)
+> - **Model:** `deepseek/deepseek-v4.1-flash` via OpenRouter
+> - **Harness:** the `pi` coding-agent harness (shell, files, browser, deploy)
+>
+> The human set the goal, made the product and content decisions, provided
+> access, and reviewed the result. Everything else is the AI's work.
+>
+> This repository is kept as a **real experiment** in *vibe coding* — building
+> software by describing intent in plain language and letting an AI produce the
+> code. Full details, and an honest account of the mistakes found and fixed along
+> the way: **[docs/AI-DISCLOSURE.md](docs/AI-DISCLOSURE.md)**.
 
 ---
 
@@ -124,6 +140,13 @@ All write endpoints require the headers `X-Group-User` and `X-Group-Pass`.
 | POST | `/api/contact` | public | submit an inquiry |
 | GET | `/api/contact` | headers | list inquiries |
 | DELETE | `/api/contact/:id` | headers | delete inquiry |
+
+## How it was built (AI / vibe coding)
+
+This whole project is an **AI experiment**: an autonomous agent wrote and
+shipped it from a series of plain-language instructions. See the
+[AI disclosure](docs/AI-DISCLOSURE.md) for the model, the tools and the exact
+split between human direction and AI execution.
 
 ## Testing
 

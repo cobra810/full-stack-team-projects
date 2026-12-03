@@ -1,9 +1,26 @@
-# AI Disclosure — how this project was built
+# AI Disclosure — a "vibe coding" experiment
 
 > **In short:** this application was designed, built, tested, documented and
 > deployed by an **AI agent**, working under a human's direction. The human set
 > the goal, made the product and content decisions, provided access, and
 > reviewed the result. The AI wrote the code and everything around it.
+
+> **No code in this repository was written by a human.** Every file — the front
+> end, the serverless API, the tests, the screenshots and this documentation —
+> was produced by the AI agent. The human did not type code; they gave
+> instructions in plain language and reviewed the output.
+
+## What "vibe coding" means here
+
+*Vibe coding* (a term popularised in 2025) is building software by describing
+what you want in natural language and letting an AI write the code, while the
+human mostly guides, decides and reviews. This repository is a real, complete
+example of that: a person with an idea, an AI agent with tools, and a working,
+tested, deployed product at the end — in a single working session.
+
+It is kept as an **experience** to show how far AI-assisted building has come:
+not a step-by-step tutorial, but a snapshot of a real project that was shipped
+this way.
 
 ## Which AI, and how it was used
 
@@ -18,6 +35,20 @@ The agent had access to the local shell, the file system, a private browser and
 the Cloudflare API. It used them the way a developer would: edit → deploy →
 open the live site in a browser → verify → fix → repeat.
 
+### Tools and services used
+
+| Purpose | Tool / service |
+|---|---|
+| Agent runtime | **OpenBot** (local teammate `CEO`) |
+| Language model | `deepseek/deepseek-v4.1-flash` via **OpenRouter** |
+| Coding harness | **`pi`** coding-agent harness |
+| Hosting | **Cloudflare Pages** |
+| Data storage | **Cloudflare KV** |
+| Version control | **Git** + **GitHub** (private repository) |
+| Live testing | OpenBot's private browser (Chrome DevTools Protocol) |
+| Image resizing (icons) | PowerShell `System.Drawing` |
+| Secrets | OpenBot Vault (tokens stored outside the code) |
+
 ## Division of work
 
 | Human | AI (the agent) |
@@ -27,7 +58,7 @@ open the live site in a browser → verify → fix → repeat.
 | Dictated content, e.g. the wording of the first Board post | Seeded the initial Tools list with 9 useful tools |
 | Gave feedback and corrections (e.g. "items should be one under another", "make the question general") | Renamed/reworked code, fixed layout bugs, redeployed each time |
 | Provided Cloudflare access (an API token, stored in a vault — never in code) | Configured the KV namespace, deployed, and ran live end-to-end tests |
-| Reviewed the final result | Wrote the automated tests, the README, this document, the CI pipeline and the screenshots |
+| Reviewed the final result | Wrote the automated tests, the README, this document and the screenshots; provided a ready-to-add CI workflow |
 
 The AI never had the human's Cloudflare password in plain text; it used a token
 that the human created and that was kept outside the source code.

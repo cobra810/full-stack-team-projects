@@ -18,8 +18,9 @@ All notable changes to this project. Format loosely follows
 - Group sign-in (server-checked password, stored only as a SHA-256 hash).
 - Cloudflare Pages Function API backed by a KV store (shared, server-side data).
 - Pagination of **6 items per page** on every list, rendered single-column.
-- Automated test suite (`npm test`, 17 tests) and a GitHub Actions CI workflow.
-- Documentation: README, architecture, testing and AI disclosure.
+- Automated test suite (`npm test`, 17 tests) and a ready-to-add GitHub Actions CI workflow.
+- Documentation: README (English + Polish), architecture, testing and AI disclosure.
+- Clear labelling that the project was built by an AI agent (vibe coding).
 
 ### Fixed
 - Lists that rendered side by side are now stacked one under another.
