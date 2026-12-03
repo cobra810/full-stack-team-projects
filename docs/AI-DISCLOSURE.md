@@ -90,6 +90,8 @@ This repository is kept as a small, real experiment in what AI can do today:
   the README) and **version-controlled**.
 - A non-programmer could direct the work in plain language and get a working,
   deployed application — with the human still owning the decisions.
+- It was cheap too: roughly **$1.13** of model usage and about **4 hours** of
+  time. See [the timeline](TIMELINE.md) for the full time and cost breakdown.
 
 It is a snapshot of how far AI-assisted building has come: not a replacement for
 judgement, but a very fast pair of hands.

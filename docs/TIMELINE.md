@@ -15,6 +15,7 @@ given in UTC; they cover two working sessions.
 |---|---|
 | **Sessions** | 2 |
 | **Approx. active time** | ~4 hours in total |
+| **Approx. model cost** | ≈ $1.13 USD |
 | **Written by** | 100% AI agent (OpenBot `CEO`, model `deepseek/deepseek-v4.1-flash`) |
 | **Human role** | goals, product/content decisions, review, providing access |
 
@@ -44,6 +45,31 @@ given in UTC; they cover two working sessions.
 | 09:52–10:05 | **GitHub:** created the private repository and pushed the code; resolved token/permission issues along the way. |
 | 10:05–10:15 | **Validation:** W3C HTML (0 messages) and CSS (0 errors), JS/JSON checks, and a secrets/personal-path scan. |
 | 10:15–10:20 | **Security hardening:** moved the password hash to a server environment secret; added tests that fail if a password, hash or personal path is ever committed. |
+
+## Cost of the experiment
+
+All figures come from the session logs (token usage reported by the model
+provider, OpenRouter) and cover the two sessions above.
+
+| Metric | Value |
+|---|---|
+| Model | `deepseek/deepseek-v4.1-flash` |
+| Assistant turns | 520 |
+| Input tokens | 563,119 |
+| Output tokens | 384,584 |
+| Reasoning tokens | 201,916 |
+| Cache reads | 82,717,312 |
+| **Total tokens processed** | **≈ 83.7 million** |
+| **Model cost (USD)** | **≈ $1.13** |
+| Hosting / database | free (Cloudflare Pages + KV free tier) |
+| Code hosting | free (private GitHub repository) |
+
+So a complete, tested and deployed product cost **about one US dollar** in model
+usage. Most of the token volume is cheap *cache reads* (the conversation being
+re-sent as context); the billable input and output are a small fraction.
+
+*(Cost is as billed by OpenRouter; token counts are the sums recorded in the
+session logs. Figures are approximate.)*
 
 ## Where the time actually went
 

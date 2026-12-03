@@ -14,6 +14,7 @@ AI wykonał pracę. Czasy są **przybliżone** (strefa UTC) i obejmują dwie ses
 |---|---|
 | **Sesje** | 2 |
 | **Przybliżony czas pracy** | ~4 godziny łącznie |
+| **Przybliżony koszt modelu** | ≈ $1,13 USD |
 | **Kto napisał** | 100% agent AI (OpenBot `CEO`, model `deepseek/deepseek-v4.1-flash`) |
 | **Rola człowieka** | cele, decyzje o produkcie i treści, przegląd, dostęp |
 
@@ -43,6 +44,32 @@ AI wykonał pracę. Czasy są **przybliżone** (strefa UTC) i obejmują dwie ses
 | 09:52–10:05 | **GitHub:** utworzenie prywatnego repozytorium i wypchnięcie kodu; po drodze rozwiązane problemy z tokenem/uprawnieniami. |
 | 10:05–10:15 | **Walidacja:** W3C HTML (0 komunikatów) i CSS (0 błędów), kontrola JS/JSON oraz skan sekretów/prywatnych ścieżek. |
 | 10:15–10:20 | **Utwardzenie bezpieczeństwa:** skrót hasła przeniesiony do sekretu środowiska na serwerze; testy pilnują, by hasło, skrót ani prywatna ścieżka nigdy nie trafiły do repo. |
+
+## Koszt eksperymentu
+
+Wszystkie liczby pochodzą z logów sesji (zużycie tokenów raportowane przez
+dostawcę modelu, OpenRouter) i obejmują obie powyższe sesje.
+
+| Miara | Wartość |
+|---|---|
+| Model | `deepseek/deepseek-v4.1-flash` |
+| Tury asystenta | 520 |
+| Tokeny wejściowe | 563 119 |
+| Tokeny wyjściowe | 384 584 |
+| Tokeny rozumowania | 201 916 |
+| Odczyt z cache | 82 717 312 |
+| **Łącznie przetworzone tokeny** | **≈ 83,7 mln** |
+| **Koszt modelu (USD)** | **≈ $1,13** |
+| Hosting / baza danych | darmowe (Cloudflare Pages + KV, plan darmowy) |
+| Hosting kodu | darmowe (prywatne repo GitHub) |
+
+Czyli kompletny, przetestowany i wdrożony produkt kosztował **około jednego
+dolara** w zużyciu modelu. Większość wolumenu tokenów to tanie *odczyty z cache*
+(rozmowa wysyłana ponownie jako kontekst); płatne wejście i wyjście to mały
+ułamek.
+
+*(Koszt według rozliczenia OpenRouter; liczby tokenów to sumy z logów sesji.
+Wartości są przybliżone.)*
 
 ## Na co naprawdę poszedł czas
 
